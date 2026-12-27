@@ -1,6 +1,6 @@
 "use client";
 
-// The homepage's controls for the tour into the Venture Studios headquarters
+// The homepage's controls for the tour into the Retimager Studios headquarters
 // (the camera work is in components/circuit/lounge3d.ts). It sends
 // "lounge:go" with a stop and follows "lounge:tour" for where the camera is:
 //   at the pool's edge   Next →
@@ -52,7 +52,7 @@ export default function LoungeTour() {
       )}
       {!tour.busy && here !== "plaza" && (
         <div className="tour-where hud">
-          {here === "lobby" ? "LOBBY · VENTURE STUDIOS HQ" : "FLOOR 1 · VENTURE STUDIOS · CS2 DEPARTMENT"}
+          {here === "lobby" ? "LOBBY · RETIMAGER STUDIOS HQ" : "FLOOR 1 · RETIMAGER STUDIOS · CS2 DEPARTMENT"}
         </div>
       )}
       {!tour.busy && (
@@ -65,7 +65,7 @@ export default function LoungeTour() {
       {panel && !tour.busy && (
         <div className="tour-panel" role="dialog" aria-label="Elevator">
           <div className="tour-panel__head">
-            <span className="hud">VENTURE STUDIOS HQ</span>
+            <span className="hud">RETIMAGER STUDIOS HQ</span>
             <button className="tour-panel__x" onClick={() => setPanel(false)} aria-label="Close">×</button>
           </div>
           <div className="tour-floors">
@@ -74,7 +74,7 @@ export default function LoungeTour() {
               const current = here === "floor1" && n === 1;
               return (
                 <button key={n} className={`tour-floor${open ? " is-open" : ""}${current ? " is-here" : ""}`}
-                  disabled={!open || current} title={open ? "Venture Studios · CS2 Department" : "Not open yet"}
+                  disabled={!open || current} title={open ? "Retimager Studios · CS2 Department" : "Not open yet"}
                   onClick={() => choose("floor1")}>{n}</button>
               );
             })}
@@ -82,7 +82,7 @@ export default function LoungeTour() {
               disabled={here === "lobby"} title="Lobby" onClick={() => choose("lobby")}>L</button>
           </div>
           <ul className="tour-legend">
-            <li><b>1</b> Venture Studios · CS2 Department</li>
+            <li><b>1</b> Retimager Studios · CS2 Department</li>
             <li><b>L</b> Lobby</li>
             <li className="dim">Floors 2 – 34 aren&apos;t open yet</li>
           </ul>

@@ -14,7 +14,7 @@
 // (/lounge), or standing at the pool's front edge at about eye height,
 // looking across the water to the rock and the waterfall (the homepage).
 // On the homepage it also gives the tour (see "the tour" below): over the
-// waterfall into the Venture Studios headquarters' lobby, and up the
+// waterfall into the Retimager Studios headquarters' lobby, and up the
 // elevator to floor 1 (loungeInterior.ts).
 // It renders in HDR (a half-float buffer) with a bloom pass whose threshold
 // sits just above white: only what shines brighter than white glows, which

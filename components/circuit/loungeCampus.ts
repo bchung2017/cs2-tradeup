@@ -29,7 +29,7 @@ const GREEN = 0x33ff33;
 export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number }
 export interface Campus {
   group: THREE.Group;
-  // the Venture Studios sign's corners, in the campus's own units: the
+  // the Retimager Studios sign's corners, in the campus's own units: the
   // Lounge's camera keeps it in frame
   landmarks: THREE.Vector3[];
   // the middle of the headquarters' glass front, at ground level (campus
@@ -186,16 +186,63 @@ const FOG_VERT = `#include <fog_pars_vertex>`;
 const FOG_FRAG = `#include <fog_pars_fragment>`;
 
 // The building's signs, as physical signage.
-//   logo   channel letters: the Venture Studios logo's gold shapes (public/
-//          lounge/venture-studios.png) traced from the picture and extruded,
-//          standing off the wall: a lit gold face carrying the picture's own
-//          gold, darker metal returns, a soft glow
+//   logo   channel letters: the Retimager Studios logo (drawn below, in
+//          gold) traced and extruded, standing off the wall: a lit gold face
+//          carrying the drawing's own gold, darker metal returns, a soft glow
 //   dik    a Broadway-style LED ticker: "A DIK Industries division" and the
 //          DIK Industries rabbit scrolling across a dot-matrix screen in a
 //          dark bezel
-// Only the logo's middle is used (the picture has wide black margins).
-const LOGO_PX = { x: 180, y: 154, w: 810, h: 535, W: 1168, H: 784 };
+const LOGO_PX = { x: 0, y: 0, w: 1600, h: 1000, W: 1600, H: 1000 };
 export const LOGO_ASPECT = LOGO_PX.w / LOGO_PX.h;
+
+// The Retimager Studios logo, in gold on black. The brief: content that draws
+// the mind in, overrules it, and holds attention. So, an eye whose iris is a
+// hypnotic set of rings, with rays all round converging on it, the gaze pulled
+// to the centre; RETIMAGER STUDIOS in serif capitals below.
+let logoArt: HTMLCanvasElement | null = null;
+function logoCanvas() {
+  if (logoArt) return logoArt;
+  const c = document.createElement("canvas");
+  c.width = LOGO_PX.W; c.height = LOGO_PX.H;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+  const gold = g.createLinearGradient(0, 0, 0, c.height);
+  gold.addColorStop(0, "#fbe8a6"); gold.addColorStop(0.42, "#e2b452"); gold.addColorStop(0.68, "#b98633"); gold.addColorStop(1, "#f1d48a");
+  g.fillStyle = gold; g.strokeStyle = gold;
+  const cx = 800, cy = 370;
+  // rays: tapered wedges round the eye, wide outside, pointed toward it
+  for (let i = 0; i < 20; i++) {
+    const a = (i / 20) * Math.PI * 2 + Math.PI / 20, w = 0.07;
+    const p = (r: number, t: number) => [cx + Math.cos(t) * r * 1.35, cy + Math.sin(t) * r] as const;
+    const [x0, y0] = p(255, a), [x1, y1] = p(330, a - w), [x2, y2] = p(330, a + w);
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x2, y2); g.closePath(); g.fill();
+  }
+  // the eye: an almond outline
+  g.lineWidth = 22; g.lineJoin = "miter";
+  g.beginPath();
+  g.moveTo(cx - 270, cy);
+  g.quadraticCurveTo(cx, cy - 230, cx + 270, cy);
+  g.quadraticCurveTo(cx, cy + 230, cx - 270, cy);
+  g.closePath(); g.stroke();
+  // the iris: rings closing in on the pupil, a glint in it
+  g.lineWidth = 15;
+  for (const r of [96, 64]) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); }
+  g.beginPath(); g.arc(cx, cy, 36, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#000";
+  g.beginPath(); g.arc(cx - 13, cy - 13, 10, 0, Math.PI * 2); g.fill();
+  g.fillStyle = gold;
+  // the name, letter-spaced by hand
+  const spaced = (text: string, font: string, y: number, spacing: number) => {
+    g.font = font; g.textBaseline = "alphabetic";
+    const ws = [...text].map((ch) => g.measureText(ch).width);
+    let x = cx - (ws.reduce((a, b) => a + b, 0) + spacing * (ws.length - 1)) / 2;
+    [...text].forEach((ch, i) => { g.fillText(ch, x, y); x += ws[i] + spacing; });
+  };
+  spaced("RETIMAGER", "700 168px Georgia, 'Times New Roman', serif", 840, 14);
+  spaced("STUDIOS", "600 78px Georgia, 'Times New Roman', serif", 952, 36);
+  logoArt = c;
+  return c;
+}
 const LOGO_DEPTH = 0.022; // the letters' depth, as a share of the sign's width
 
 // The logo's gold shapes, as outlines in crop pixels (y down): the outer
@@ -205,13 +252,16 @@ let logoShapes: Promise<{ outer: Loop; holes: Loop[] }[]> | null = null;
 function traceLogo() {
   if (logoShapes) return logoShapes;
   logoShapes = new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => {
+    const img = logoCanvas();
+    // after the page's fonts are in, so the lettering is drawn in its serif
+    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      logoArt = null;
+      const art = logoCanvas();
       const S = 1, GW = Math.floor(LOGO_PX.w / S), GH = Math.floor(LOGO_PX.h / S);
       const c = document.createElement("canvas");
       c.width = GW; c.height = GH;
       const g = c.getContext("2d", { willReadFrequently: true })!;
-      g.drawImage(img, LOGO_PX.x, LOGO_PX.y, LOGO_PX.w, LOGO_PX.h, 0, 0, GW, GH);
+      g.drawImage(art, LOGO_PX.x, LOGO_PX.y, LOGO_PX.w, LOGO_PX.h, 0, 0, GW, GH);
       const px = g.getImageData(0, 0, GW, GH).data;
       // gold, not the faint rays round the peak
       const on = (x: number, y: number) => x >= 0 && y >= 0 && x < GW && y < GH && Math.max(px[(y * GW + x) * 4], px[(y * GW + x) * 4 + 1]) > 120;
@@ -275,9 +325,8 @@ function traceLogo() {
         else if (at.has(parent[i])) out[at.get(parent[i])!].holes.push(l);
       });
       res(out);
-    };
-    img.onerror = () => rej(new Error("logo failed to load"));
-    img.src = "/lounge/venture-studios.png";
+    }).catch(rej);
+    void img;
   });
   return logoShapes;
 }
@@ -307,13 +356,15 @@ export function makeSign(sg: { x: number; y: number; z: number; w: number; h: nu
   const group = new THREE.Group();
   group.position.set(sg.x, sg.y, sg.z);
   if (sg.kind === "logo") {
-    // channel letters, built once the picture is traced
-    const tex = keep(new THREE.TextureLoader().load("/lounge/venture-studios.png"));
+    // channel letters, built once the drawing is traced
+    const tex = keep(new THREE.CanvasTexture(logoCanvas()));
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     const face = keep(new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color(1.25, 1.2, 1.1), metalness: 0.55, roughness: 0.32, fog: false }));
     const side = keep(new THREE.MeshStandardMaterial({ color: 0x5c4420, emissive: 0x2a1c08, metalness: 0.85, roughness: 0.35, fog: false }));
     void traceLogo().then((shapes) => {
+      tex.image = logoCanvas(); // the final drawing, with the fonts in
+      tex.needsUpdate = true;
       const k = sg.w / LOGO_PX.w, depth = sg.w * LOGO_DEPTH;
       const v = ([x, y]: [number, number]) => new THREE.Vector2(x * k - sg.w / 2, sg.h / 2 - y * k);
       const all = shapes.map(({ outer, holes }) => {
@@ -811,7 +862,7 @@ export function buildCampus(diorama: Bounds, basin: Bounds, rim: number, seed: n
   // ── the building: one massive headquarters behind the pond ───────────────
   // On the far side of the plaza, where both the Lounge view and the pool's
   // edge look: a stone podium, a glass curtain-wall tower with chamfered
-  // corners, a finned crown, and the Venture Studios sign on its face with
+  // corners, a finned crown, and the Retimager Studios sign on its face with
   // "A DIK Industries division" right under it. Around it, the skyline of
   // smaller towers fills the rest of the view.
   const towerParts: THREE.BufferGeometry[] = [];
