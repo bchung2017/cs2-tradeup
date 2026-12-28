@@ -1,4 +1,4 @@
-// Inside the Retimager Studios headquarters: the lobby, and floor 1, the CS2
+// Inside the Mesmer Studios headquarters: the lobby, and floor 1, the CS2
 // Department (the only floor open of the building's 34). Both share one
 // layout for the elevator bank (three elevators in the wall at x = 20,
 // facing into the room, the middle one in service), so a ride is the same
@@ -241,7 +241,7 @@ export function buildInterior(): Interior {
     // the directory, beside the elevators
     const dir = textSign([
       { text: "DIRECTORY", size: 44, color: "#9dffb0", font: "600 44px ui-monospace, Menlo, monospace" },
-      { text: "1  ·  RETIMAGER STUDIOS  ·  CS2 DEPARTMENT", size: 38, color: "#ffffff", font: "500 38px ui-monospace, Menlo, monospace" },
+      { text: "1  ·  MESMER STUDIOS  ·  CS2 DEPARTMENT", size: 38, color: "#ffffff", font: "500 38px ui-monospace, Menlo, monospace" },
       { text: "2 – 34  ·  OPENING SOON", size: 34, color: "#7f8a85", font: "500 34px ui-monospace, Menlo, monospace" },
     ], 3.6, 1.6, 1024);
     dir.rotation.y = -Math.PI / 2;
@@ -360,7 +360,7 @@ export function buildInterior(): Interior {
     office.add(makeSign({ x: -5.5, y: 1.95, z: -11.3, w: LW, h: LW / LOGO_ASPECT, kind: "logo" }, keep));
     const t = textSign([
       { text: "CS2 DEPARTMENT", size: 120, color: "#ffffff" },
-      { text: "RETIMAGER STUDIOS  ·  FLOOR 1", size: 52, color: "#ffe08a" },
+      { text: "MESMER STUDIOS  ·  FLOOR 1", size: 52, color: "#ffe08a" },
     ], 9.5, 2.0, 1600);
     t.position.set(2.2, 1.95, -11.33);
     office.add(t);

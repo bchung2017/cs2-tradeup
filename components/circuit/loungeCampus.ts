@@ -29,7 +29,7 @@ const GREEN = 0x33ff33;
 export interface Bounds { minX: number; maxX: number; minZ: number; maxZ: number }
 export interface Campus {
   group: THREE.Group;
-  // the Retimager Studios sign's corners, in the campus's own units: the
+  // the Mesmer Studios sign's corners, in the campus's own units: the
   // Lounge's camera keeps it in frame
   landmarks: THREE.Vector3[];
   // the middle of the headquarters' glass front, at ground level (campus
@@ -186,7 +186,7 @@ const FOG_VERT = `#include <fog_pars_vertex>`;
 const FOG_FRAG = `#include <fog_pars_fragment>`;
 
 // The building's signs, as physical signage.
-//   logo   channel letters: the Retimager Studios logo (drawn below, in
+//   logo   channel letters: the Mesmer Studios logo (drawn below, in
 //          gold) traced and extruded, standing off the wall: a lit gold face
 //          carrying the drawing's own gold, darker metal returns, a soft glow
 //   dik    a Broadway-style LED ticker: "A DIK Industries division" and the
@@ -195,10 +195,11 @@ const FOG_FRAG = `#include <fog_pars_fragment>`;
 const LOGO_PX = { x: 0, y: 0, w: 1600, h: 1000, W: 1600, H: 1000 };
 export const LOGO_ASPECT = LOGO_PX.w / LOGO_PX.h;
 
-// The Retimager Studios logo, in gold on black. The brief: content that draws
+// The Mesmer Studios logo (after the mesmer, the fairies' hypnotic power in
+// the Artemis Fowl books), in gold on black. The brief: content that draws
 // the mind in, overrules it, and holds attention. So, an eye whose iris is a
 // hypnotic set of rings, with rays all round converging on it, the gaze pulled
-// to the centre; RETIMAGER STUDIOS in serif capitals below.
+// to the centre; MESMER STUDIOS in serif capitals below.
 let logoArt: HTMLCanvasElement | null = null;
 function logoCanvas() {
   if (logoArt) return logoArt;
@@ -238,7 +239,7 @@ function logoCanvas() {
     let x = cx - (ws.reduce((a, b) => a + b, 0) + spacing * (ws.length - 1)) / 2;
     [...text].forEach((ch, i) => { g.fillText(ch, x, y); x += ws[i] + spacing; });
   };
-  spaced("RETIMAGER", "700 168px Georgia, 'Times New Roman', serif", 840, 14);
+  spaced("MESMER", "700 190px Georgia, 'Times New Roman', serif", 850, 30);
   spaced("STUDIOS", "600 78px Georgia, 'Times New Roman', serif", 952, 36);
   logoArt = c;
   return c;
@@ -862,7 +863,7 @@ export function buildCampus(diorama: Bounds, basin: Bounds, rim: number, seed: n
   // ── the building: one massive headquarters behind the pond ───────────────
   // On the far side of the plaza, where both the Lounge view and the pool's
   // edge look: a stone podium, a glass curtain-wall tower with chamfered
-  // corners, a finned crown, and the Retimager Studios sign on its face with
+  // corners, a finned crown, and the Mesmer Studios sign on its face with
   // "A DIK Industries division" right under it. Around it, the skyline of
   // smaller towers fills the rest of the view.
   const towerParts: THREE.BufferGeometry[] = [];
