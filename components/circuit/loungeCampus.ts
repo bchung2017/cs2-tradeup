@@ -189,8 +189,8 @@ const FOG_FRAG = `#include <fog_pars_fragment>`;
 //   logo   channel letters: the Mesmer Studios logo (drawn below, in
 //          gold) traced and extruded, standing off the wall: a lit gold face
 //          carrying the drawing's own gold, darker metal returns, a soft glow
-//   dik    a Broadway-style LED ticker: "A DIK Industries division" and the
-//          DIK Industries rabbit scrolling across a dot-matrix screen in a
+//   dyk    a Broadway-style LED ticker: "A DyK Industries division" and the
+//          DyK Industries rabbit scrolling across a dot-matrix screen in a
 //          dark bezel
 const LOGO_PX = { x: 0, y: 0, w: 1600, h: 1000, W: 1600, H: 1000 };
 export const LOGO_ASPECT = LOGO_PX.w / LOGO_PX.h;
@@ -353,7 +353,7 @@ const TICKER_FRAG = /* glsl */ `
     #include <colorspace_fragment>
   }`;
 
-export function makeSign(sg: { x: number; y: number; z: number; w: number; h: number; kind: "logo" | "dik" }, keep: <T extends { dispose(): void }>(x: T) => T) {
+export function makeSign(sg: { x: number; y: number; z: number; w: number; h: number; kind: "logo" | "dyk" }, keep: <T extends { dispose(): void }>(x: T) => T) {
   const group = new THREE.Group();
   group.position.set(sg.x, sg.y, sg.z);
   if (sg.kind === "logo") {
@@ -383,7 +383,7 @@ export function makeSign(sg: { x: number; y: number; z: number; w: number; h: nu
     }).catch(() => {});
   } else {
     // the ticker: a dark bezel, an LED screen scrolling the message
-    const H = 64, msg = "A DIK INDUSTRIES DIVISION";
+    const H = 64, msg = "A DyK INDUSTRIES DIVISION";
     const c = document.createElement("canvas");
     const g0 = c.getContext("2d")!;
     g0.font = "700 46px Arial, Helvetica, sans-serif";
@@ -403,7 +403,7 @@ export function makeSign(sg: { x: number; y: number; z: number; w: number; h: nu
     tex.generateMipmaps = false;
     const rabbit = new Image();
     rabbit.onload = () => { draw(rabbit); tex.needsUpdate = true; };
-    rabbit.src = "/lounge/dik-rabbit.svg";
+    rabbit.src = "/lounge/dyk-rabbit.svg";
     const rows = 18, cols = Math.round((rows * sg.w) / sg.h);
     const stripAspect = c.width / H;
     const mat = keep(new THREE.ShaderMaterial({
@@ -864,10 +864,10 @@ export function buildCampus(diorama: Bounds, basin: Bounds, rim: number, seed: n
   // On the far side of the plaza, where both the Lounge view and the pool's
   // edge look: a stone podium, a glass curtain-wall tower with chamfered
   // corners, a finned crown, and the Mesmer Studios sign on its face with
-  // "A DIK Industries division" right under it. Around it, the skyline of
+  // "A DyK Industries division" right under it. Around it, the skyline of
   // smaller towers fills the rest of the view.
   const towerParts: THREE.BufferGeometry[] = [];
-  const signs: { x: number; y: number; z: number; w: number; h: number; kind: "logo" | "dik" }[] = [];
+  const signs: { x: number; y: number; z: number; w: number; h: number; kind: "logo" | "dyk" }[] = [];
   const hq = { x0: 0, x1: 0, z0: 0, z1: 0 }; // its footprint, kept clear of the other towers
   const entrance = new THREE.Vector3();
   {
@@ -901,7 +901,7 @@ export function buildCampus(diorama: Bounds, basin: Bounds, rim: number, seed: n
     const DW = SW * 0.8, DH = DW / 8;
     const logoY = Y + PH + 14 + DH + 1.5 + SH / 2;
     signs.push({ x: mx, y: logoY, z: front - IN + 0.3, w: SW, h: SH, kind: "logo" });
-    signs.push({ x: mx, y: logoY - SH / 2 - 0.6 - DH / 2, z: front - IN + 0.3, w: DW, h: DH, kind: "dik" });
+    signs.push({ x: mx, y: logoY - SH / 2 - 0.6 - DH / 2, z: front - IN + 0.3, w: DW, h: DH, kind: "dyk" });
   }
 
 

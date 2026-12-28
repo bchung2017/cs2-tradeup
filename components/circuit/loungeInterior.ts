@@ -192,7 +192,7 @@ export function buildInterior(): Interior {
     box(lobby, 23, LH - 0.4, 0.05, std(0x1a1310), 0, LH / 2, ROOM.z0 + 0.02);
     const SW = 8.6, SH = SW / LOGO_ASPECT;
     lobby.add(makeSign({ x: 0, y: 5.3, z: ROOM.z0 + 0.3, w: SW, h: SH, kind: "logo" }, keep));
-    lobby.add(makeSign({ x: 0, y: 5.3 - SH / 2 - 0.5, z: ROOM.z0 + 0.3, w: SW * 0.8, h: (SW * 0.8) / 8, kind: "dik" }, keep));
+    lobby.add(makeSign({ x: 0, y: 5.3 - SH / 2 - 0.5, z: ROOM.z0 + 0.3, w: SW * 0.8, h: (SW * 0.8) / 8, kind: "dyk" }, keep));
   }
   // the reception desk: a long white stone counter with a light strip
   {
